@@ -1,0 +1,4 @@
+{
+    "api_key_var": "ANTHROPIC_API_KEY",
+    "comp_model": "claude-opus-4-5"
+}

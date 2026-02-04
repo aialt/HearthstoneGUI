@@ -1,0 +1,92 @@
+You are analyzing a Hearthstone game state to gather complete information about the current situation. Your goal is to objectively identify all available resources, threats, and opportunities.
+
+<$image_introduction$>
+
+Current task:
+<$task_description$>
+
+INFORMATION GATHERING REQUIREMENTS:
+
+Analyze the screenshot and extract ALL relevant game state information:
+
+1. Health Values:
+   - Player's current health and armor (if any)
+   - Opponent's current health and armor (if any)
+
+2. Mana Resources:
+   - Available mana / Total mana crystals
+   - Calculate remaining mana that would be unused if turn ended now
+
+3. Cards in Hand:
+   - Count total cards in hand
+   - For each card (left to right): identify mana cost and GREEN BORDER status
+   - Cards with green borders are playable with current mana
+
+4. Board State:
+   - Player minions: count, positions, attack/health values
+   - Opponent minions: count, positions, attack/health values, note any with Taunt
+   - Identify which player minions can attack (have GREEN BORDER around them)
+   - Minions WITHOUT a green border CANNOT attack (summoning sickness, already attacked, or frozen)
+
+5. Turn State:
+   - Is the End Turn button glowing green? (indicates it's player's turn)
+   - Has hero power been used this turn?
+
+Description: Provide a factual description of the current game state.
+
+Cards_in_hand:
+Number of cards: X
+Card 0 (leftmost): mana cost X, [GREEN BORDER] if playable
+Card 1: mana cost X, [no green border] if not playable
+...list all cards
+
+Current_mana:
+X/Y mana crystals (X available, Y total)
+
+Playable_cards:
+Cards with green borders that can be played: [list all green-bordered card indices]
+Total playable cards: X
+
+Board_state:
+Player's board: X minions - list each with attack/health
+Opponent's board: X minions - list each with attack/health, mark Taunt minions
+
+Attackable_minions:
+Player minions with GREEN BORDER (ready to attack): [list indices of minions with green glow]
+Minions WITHOUT green border CANNOT attack: [list indices of minions that are grayed out or lack green glow]
+Total attack damage available from ready minions: X
+
+Other:
+Opponent health: X
+Player health: X
+Turn state: [Player's turn / Opponent's turn]
+
+You should only respond in the format described below:
+Description:
+The image shows a Hearthstone game. [Factual description of game state]...
+
+Cards_in_hand:
+Number of cards: X
+Card 0 (leftmost): mana cost X, [GREEN BORDER/no green border]
+...
+
+Current_mana:
+X/Y mana crystals
+
+Playable_cards:
+Cards with green borders: [indices]
+Total playable cards: X
+
+Board_state:
+Player's board: X minions [details]
+Opponent's board: X minions [details]
+
+Attackable_minions:
+Minions with GREEN BORDER (can attack): [indices]
+Minions without green border (cannot attack): [indices]
+Total attack damage from ready minions: X
+
+Other:
+Opponent health: X
+Player health: X
+Turn state: [state]

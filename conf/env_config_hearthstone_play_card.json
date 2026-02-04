@@ -1,0 +1,108 @@
+{
+    "env_name": "Hearthstone",
+    "sub_path": "hearthstone",
+    "env_short_name": "hearthstone",
+    "is_game": true,
+    "skill_registry_name": "agent.environment.hearthstone.skill_registry.HearthstoneSkillRegistry",
+    "ui_control_name": "agent.environment.hearthstone.ui_control.HearthstoneUIControl",
+    "task_description_list": [
+        {
+            "id": 1,
+            "task_description": "Play a card from your hand that you have enough mana for. If multiple cards are available, choose the one with the highest mana cost.",
+            "sub_task_description_list": []
+        }
+    ],
+    "skill_configs": {
+        "skill_mode": "Basic",
+        "skill_names_basic": [
+            "play_card",
+            "play_card_with_details",
+            "attack_opponent",
+            "attack_enemy_minion",
+            "end_turn",
+            "use_hero_power",
+            "target_minion",
+            "target_hero"
+        ],
+        "skill_names_movement": [],
+        "skill_names_map": [],
+        "skill_names_trade": [],
+        "skill_names_deny": [],
+        "skill_names_allow": [
+            "play_card",
+            "play_card_with_details",
+            "attack_opponent",
+            "attack_enemy_minion",
+            "end_turn",
+            "use_hero_power",
+            "target_minion",
+            "target_hero"
+        ]
+    },
+    "provider_configs": {
+        "coordinates_provider": {
+            "raw_coordinates": {
+                "line_type": {},
+                "max_line_id": 0,
+                "point_type": {
+                    "my_hero": [780, 780],
+                    "enemy_hero": [780, 250],
+                    "end_turn_button": [1250, 500]
+                },
+                "max_point_id": 3
+            }
+        },
+        "augment_provider": {
+            "draw_axis": true,
+            "draw_mask_panel": true,
+            "mask_panel_config": {},
+            "axis_config": {
+                "crop_region": [
+                    0,
+                    0,
+                    1920,
+                    1080
+                ],
+                "axis_division": [
+                    3,
+                    3
+                ],
+                "axis_linewidth": 5,
+                "axis_color": "yellow",
+                "font_color": "yellow",
+                "font_size": 50,
+                "scale_length": 20
+            },
+            "draw_grid": true,
+            "grid_config": {
+                "crop_region": [
+                    0,
+                    0,
+                    1920,
+                    1080
+                ],
+                "axis_division": [
+                    3,
+                    3
+                ],
+                "axis_linewidth": 3,
+                "axis_color": "red",
+                "font_color": "white",
+                "font_size": 50
+            }
+        },
+        "information_gathering_provider": {
+            "template_path": "./res/hearthstone/prompts/templates/information_gathering.prompt"
+        },
+        "self_reflection_provider": {
+            "template_path": "./res/hearthstone/prompts/templates/self_reflection.prompt"
+        },
+        "task_inference_provider": {
+            "template_path": "./res/hearthstone/prompts/templates/task_inference.prompt",
+            "use_subtask": true
+        },
+        "action_planning_provider": {
+            "template_path": "./res/hearthstone/prompts/templates/action_planning.prompt"
+        }
+    }
+}

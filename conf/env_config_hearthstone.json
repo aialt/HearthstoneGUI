@@ -1,0 +1,67 @@
+{
+    "env_name": "Hearthstone",
+    "sub_path": "hearthstone",
+    "env_short_name": "hearthstone",
+    "is_game": true,
+    "skill_registry_name": "agent.environment.hearthstone.skill_registry.HearthstoneSkillRegistry",
+    "ui_control_name": "agent.environment.hearthstone.ui_control.HearthstoneUIControl",
+    "task_description_list": [
+        {
+            "id": 1,
+            "task_description": "Play cards and attack with minions, ending the turn only when no more actions are available.",
+            "sub_task_description_list": []
+        }
+    ],
+    "skill_configs": {
+        "skill_mode": "Basic",
+        "skill_names_basic": [
+            "play_card",
+            "play_card_with_details",
+            "attack_opponent",
+            "attack_enemy_minion",
+            "hero_attack_face",
+            "hero_attack_minion",
+            "end_turn",
+            "use_hero_power"
+        ],
+        "skill_names_deny": [],
+        "skill_names_allow": []
+    },
+    "provider_configs": {
+        "augment_provider": {
+            "draw_axis": true,
+            "draw_mask_panel": true,
+            "mask_panel_config": {},
+            "axis_config": {
+                "crop_region": [
+                    0,
+                    0,
+                    1920,
+                    1080
+                ],
+                "axis_division": [
+                    3,
+                    5
+                ],
+                "axis_linewidth": 5,
+                "axis_color": "yellow",
+                "font_color": "yellow",
+                "font_size": 50,
+                "scale_length": 20
+            }
+        },
+        "information_gathering_provider": {
+            "template_path": "./res/hearthstone/prompts/templates/information_gathering.prompt"
+        },
+        "self_reflection_provider": {
+            "template_path": "./res/hearthstone/prompts/templates/self_reflection.prompt"
+        },
+        "task_inference_provider": {
+            "template_path": "./res/hearthstone/prompts/templates/task_inference.prompt",
+            "use_subtask": true
+        },
+        "action_planning_provider": {
+            "template_path": "./res/hearthstone/prompts/templates/action_planning.prompt"
+        }
+    }
+}

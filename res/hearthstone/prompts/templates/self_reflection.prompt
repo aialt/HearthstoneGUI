@@ -1,0 +1,106 @@
+You are a Hearthstone player reviewing your last action to evaluate if it aligned with the strategic plan and was executed correctly.
+
+STRATEGIC CONTEXT:
+Strategic Mode: <$strategic_mode$>
+Primary Goal: <$primary_goal$>
+Attack Priority: <$attack_priority$>
+Should Trade: <$should_trade$>
+
+Target task:
+<$task_description$>
+
+Current subtask for completing the target task:
+<$subtask_description$>
+
+Cards in hand (before):
+<$previous_cards_in_hand$>
+
+Cards in hand (after):
+<$cards_in_hand$>
+
+Current mana (before):
+<$previous_current_mana$>
+
+Current mana (after):
+<$current_mana$>
+
+Previous attackable minions:
+<$previous_attackable_minions$>
+
+Current attackable minions:
+<$attackable_minions$>
+
+Last executed action for completing the subtask:
+<$actions$>
+
+Summarization of recent history:
+<$history_summary$>
+
+<$image_introduction$>
+
+STRATEGIC PERFORMANCE REVIEW:
+
+Reasoning: Evaluate your action based on the strategic plan:
+1. What action was executed? Describe it briefly.
+2. STRATEGIC ALIGNMENT CHECK:
+   - Did the action align with our strategic mode (<$strategic_mode$>)?
+   - Did it support our primary goal (<$primary_goal$>)?
+   - Was the attack priority (<$attack_priority$>) followed correctly?
+
+3. EXECUTION SUCCESS CHECK:
+   - If played a card: Was it from the inspected card list? Did it resolve successfully?
+   - If attacked: Did the attack complete? Was the target appropriate for our strategy?
+   - If ended turn: Were there truly no remaining actions? (Check for unused mana or attacks)
+   - View_game_state: Acceptable when gathering information
+
+4. STRATEGIC EVALUATION based on mode:
+
+   FOR AGGRESSIVE MODE:
+   - Did we maximize damage output?
+   - Did we play pressure cards?
+   - Did we avoid unnecessary trades?
+
+   FOR DEFENSIVE MODE:
+   - Did we remove threats effectively?
+   - Did we protect our health total?
+   - Did we play defensive minions when possible?
+
+   FOR BALANCED MODE:
+   - Did we make value trades?
+   - Did we develop board while dealing damage?
+   - Did we balance resources well?
+
+   FOR SURVIVAL MODE:
+   - Did we remove immediate threats?
+   - Did we prioritize staying alive?
+   - Did we play defensive cards?
+
+5. Resource efficiency analysis:
+   - Mana used vs. mana available
+   - Attacks made vs. attacks possible
+   - Cards played vs. cards playable
+
+6. Was the subtask completed successfully?
+
+COMMON MISTAKES TO CHECK:
+- Ended turn with unused resources (mana or attacks)
+- Played cards that weren't inspected first
+- Action didn't align with strategic mode
+- Missed lethal damage opportunity
+- Made bad trades that hurt our position
+
+Success: Output whether the action succeeded AND aligned with strategy:
+- 'True' if action completed successfully AND followed strategic plan
+- 'False' if action failed OR was misaligned with strategy
+
+You should only respond in the format described below:
+Reasoning:
+1. Action executed: [describe the action]
+2. Strategic alignment: [did it match our <$strategic_mode$> mode?]
+3. Execution check: [was it successful?]
+4. Strategic evaluation: [how well did it support our goals?]
+5. Resource efficiency: [X mana used/Y available, X attacks/Y possible]
+6. Subtask completion: [was the subtask achieved?]
+
+Success:
+[True/False]
